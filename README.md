@@ -33,14 +33,14 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8777
 
 解析核心 ucmao/media-parser，MIT，基准提交 48ac2b915e4a8df73c8faa54797b5d5b0e0a648c；签名工具 wynx1123/shortcut-signer，许可证见 shortcut-signer/LICENSE。解析核心许可证见 parser-core/LICENSE。
 
-云端是你自己的阿里云服务器；压缩包下载用于取回快照，私有 Git 仓库用于同步提交。请保管私人下载链接。
+开发仓库位于 GitHub 私有仓库 fiftihcurfbyd/ios-media-saver；阿里云服务器继续运行解析服务，并保留一份早期源码快照。后续开发以 GitHub main 为准。
 
 ## 在多台电脑同步开发
 
-有 SSH 权限时直接克隆：
+登录你的 GitHub 账号后直接克隆：
 
 ```sh
-git clone ssh://admin@8.148.80.98/home/admin/media-saver-project.git
+git clone https://github.com/fiftihcurfbyd/ios-media-saver.git
 cd media-saver-project
 # 修改后
 git add .
@@ -50,4 +50,8 @@ git push origin main
 git pull --ff-only
 ```
 
-没有 SSH 权限时，下载源码 ZIP；也可下载 bundle 后执行 `git clone media-saver-project.bundle media-saver-project`，再用 `git remote set-url origin ssh://admin@8.148.80.98/home/admin/media-saver-project.git` 连接云仓库。源码 ZIP 是当前快照，后续提交以 Git 仓库为准。
+没有 GitHub Git 登录时，下载源码 ZIP；也可下载 bundle 后执行 `git clone media-saver-project.bundle media-saver-project`，再用 `git remote set-url origin https://github.com/fiftihcurfbyd/ios-media-saver.git` 连接云仓库。源码 ZIP 是当前快照，后续提交以 Git 仓库为准。
+
+## Codex 继续开发
+
+在另一台电脑登录同一 GitHub 账号，克隆本仓库并在 Codex 打开目录即可。若使用 Codex 云端任务，在其 GitHub 仓库选择中授权并选择本仓库；仓库已上传不代表云端环境已自动创建。云端环境安装命令为 `pip install -r requirements.txt`，开发配置用 `python init_config.py` 生成。线上 SSH 权限及配置码需要另外配置，不在仓库中。
