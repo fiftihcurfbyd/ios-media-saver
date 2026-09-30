@@ -1,0 +1,6 @@
+[Unit]
+Description=Clean expired media saver cache
+[Service]
+Type=oneshot
+User=admin
+ExecStart=/home/admin/media-saver/venv/bin/python /home/admin/media-saver/cleanup.py

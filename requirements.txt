@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+curl_cffi
+pillow
+paramiko
+-r parser-core/requirements.txt

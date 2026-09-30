@@ -1,0 +1,13 @@
+[Unit]
+Description=Private iPhone media saver
+After=network-online.target
+[Service]
+User=admin
+WorkingDirectory=/home/admin/media-saver
+ExecStart=/home/admin/media-saver/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8777 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+config.json
+server_config.json
+*.pem
+*ed25519*
+venv/
+.venv/
+cache/
+__pycache__/
+*.pyc
