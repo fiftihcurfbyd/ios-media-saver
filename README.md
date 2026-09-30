@@ -34,3 +34,20 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8777
 解析核心 ucmao/media-parser，MIT，基准提交 48ac2b915e4a8df73c8faa54797b5d5b0e0a648c；签名工具 wynx1123/shortcut-signer，许可证见 shortcut-signer/LICENSE。解析核心许可证见 parser-core/LICENSE。
 
 云端是你自己的阿里云服务器；压缩包下载用于取回快照，私有 Git 仓库用于同步提交。请保管私人下载链接。
+
+## 在多台电脑同步开发
+
+有 SSH 权限时直接克隆：
+
+```sh
+git clone ssh://admin@8.148.80.98/home/admin/media-saver-project.git
+cd media-saver-project
+# 修改后
+git add .
+git commit -m "Describe changes"
+git push origin main
+# 其他电脑更新
+git pull --ff-only
+```
+
+没有 SSH 权限时，下载源码 ZIP；也可下载 bundle 后执行 `git clone media-saver-project.bundle media-saver-project`，再用 `git remote set-url origin ssh://admin@8.148.80.98/home/admin/media-saver-project.git` 连接云仓库。源码 ZIP 是当前快照，后续提交以 Git 仓库为准。
